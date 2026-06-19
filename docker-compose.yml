@@ -1,0 +1,72 @@
+version: '3'
+
+services:
+  auth_service:
+    build: ./auth_service
+    container_name: auth_app
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=auth_service.settings
+      - PRODUCT_SERVICE_URL=http://product_service:8001
+    volumes:
+      - ./auth_service:/app
+    command: python manage.py runserver 0.0.0.0:8000
+    networks:
+      - ecommerce_network
+
+  product_service:
+    build: ./product_service
+    container_name: product_app
+    ports:
+      - "8001:8001"
+    environment:
+      - DJANGO_SETTINGS_MODULE=product_service.settings
+      - ALLOWED_HOSTS=localhost,127.0.0.1,product_service,auth_service
+    volumes:
+      - ./product_service:/app
+      - ./product_service/uploads:/app/uploads
+    command: python manage.py runserver 0.0.0.0:8001
+    networks:
+      - ecommerce_network
+
+  cart_service:
+    build: ./cart_service
+    container_name: cart_app
+    ports:
+      - "8002:8002"
+    environment:
+      - DJANGO_SETTINGS_MODULE=cart_service.settings
+    volumes:
+      - ./cart_service:/app
+    command: python manage.py runserver 0.0.0.0:8002
+    networks:
+      - ecommerce_network
+
+  payment_service:
+    build: ./payment_service
+    container_name: payment_app
+    ports:
+      - "8003:8003"
+    environment:
+      - DJANGO_SETTINGS_MODULE=payment_service.settings
+    volumes:
+      - ./payment_service:/app
+    command: python manage.py runserver 0.0.0.0:8003
+    networks:
+      - ecommerce_network
+    
+  order_service:
+    build: ./order_service
+    container_name: order_app
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./order_service:/app
+    command: python app.py
+    networks:
+      - ecommerce_network
+
+networks:
+  ecommerce_network:
+    driver: bridge

@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="signup-container">
+    <div class="form-container">
+        <h2 class="title">Sign up</h2>
+        <form method="post" action="{% url 'register_user' %}" class="registration-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" id="username" name="username" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="pass1" name="pass1" placeholder="Password" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="pass2" name="pass2" placeholder="Repeat your password" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="phone_number" name="phone_number" placeholder="Your phone number" required>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree all statements in Terms of service</label>
+            </div>
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <button type="submit" class="submit-btn">Register</button>
+        </form>
+        <p class="login-link"><a href="{% url 'signin' %}"> I am already member</a></p>
+    </div>
+    <div class="image-container">
+        <img src="{% static 'img/cart.jpg' %}" alt="Signup illustration">
+    </div>
+</div>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .signup-container {
+        max-height: 573px;
+        display: flex;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        width: 900px;
+        max-width: 100%;
+        margin: 80px auto; /* Keep the form container margin unchanged */
+    }
+
+    .form-container {
+        flex: 1;
+        padding: 20px 40px; /* Reduced padding to move the content inside upwards */
+    }
+
+    .image-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f9f9f9;
+    }
+
+    .image-container img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .title {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 20px; /* Reduced margin-bottom for the title */
+        font-weight: 600;
+    }
+
+    .registration-form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group {
+        margin-bottom: 15px; /* Reduced the space between form fields */
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px 0;
+        padding-left: 10px;
+        border: none;
+        border-bottom: 1px solid #ddd;
+        font-size: 16px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+        color: #999;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+    }
+
+    .checkbox-group label {
+        margin-left: 10px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .submit-btn {
+        background-color: #6c63ff;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+        font-family: 'Poppins', sans-serif;
+        margin-top: 10px; /* Reduced margin-top for the button */
+    }
+
+    .submit-btn:hover {
+        background-color: #5a52d5;
+    }
+
+    .login-link {
+        text-align: right;
+        margin-top: 10px; /* Reduced top margin to ensure visibility */
+        color: #6c63ff;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .messages li {
+        color: #721c24;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+</style>
+{% endblock %}

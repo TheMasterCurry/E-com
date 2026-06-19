@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h2>Your Cart</h2>
+    <p class="item-count">Items in cart: {{ items }}</p>
+    <ul class="cart-items">
+        {% if cart_items %}
+            {% for item in cart_items %}
+            <li class="cart-item">
+                <div class="item-image">
+                    <img src="{{ item.image }}" alt="{{ item.product.name }}">
+                </div>
+                <div class="item-details">
+                    <b class="item-name">{{ item.name }}</b><br>
+                    <div class="quantity-controls">
+                        <form method="post" action="{% url 'remove_item' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="quantity-btn">-</button>
+                        </form>
+                        <span class="item-quantity">{{ item.quantity }}</span>
+                        <form method="post" action="{% url 'add_to_cart_cart' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="quantity-btn">+</button>
+                        </form>
+
+                    </div>
+                    <span class="item-price">{{ item.quantity }} x {{ item.cost }}</span>
+                </div>
+            </li>
+            {% endfor %}
+            <div class="cart-summary">
+                <p class="total-cost">Total: {{ total_cost }}</p>
+                <a href="{% url 'payment' total_cost|stringformat:"s" %}" class="checkout-btn">Proceed to Checkout</a>
+            </div>
+        {% else %}
+            <p>No products found.</p>
+        {% endif %}
+    </ul>
+    
+</div>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f4f4f4;
+    }
+
+    .cart-container {
+        width: 80%;
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        margin-top: 50px;
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .item-count {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .cart-items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        margin-bottom: 30px;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .item-image {
+        margin-right: 20px;
+    }
+
+    .item-image img {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+    }
+
+    .item-details {
+        flex-grow: 1;
+    }
+
+    .item-name {
+        font-size: 18px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .quantity-btn {
+        background-color: #f4f4f4;
+        border: 1px solid #ddd;
+        color: #333;
+        font-size: 16px;
+        padding: 5px 10px;
+        cursor: pointer;
+        margin: 0 10px;
+        border-radius: 5px;
+    }
+
+    .quantity-btn:hover {
+        background-color: #e0e0e0;
+    }
+
+    .item-quantity {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .item-price {
+        display: block;
+        margin-top: 10px;
+        font-size: 16px;
+        color: #999;
+    }
+
+    .cart-summary {
+        text-align: right;
+        margin-top: 20px;
+    }
+
+    .total-cost {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .checkout-btn {
+        display: inline-block;
+        background-color: #6c63ff;
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 16px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        transition: background-color 0.3s;
+    }
+
+    .checkout-btn:hover {
+        background-color: #5a52d5;
+    }
+</style>
+
+{% endblock %}

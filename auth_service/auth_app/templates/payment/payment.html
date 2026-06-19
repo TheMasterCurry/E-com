@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<div class="payment-container">
+    <h2>Payment</h2>
+    <form id="payment-form" action="{% url 'pay' total_cost|stringformat:'s' %}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="payment_mode">Payment Mode</label>
+            <select name="payment_mode" id="payment_mode" required>
+                <option value="UPI">UPI</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="PayPal">PayPal</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="address">Delivery Address</label>
+            <select name="address" id="address" required>
+                {% for address in addresses %}
+                    <option value="{{ address.id }}">{{ address.address_line1 }} {{ address.address_line2 }} {{ address.city }} {{ address.state }} {{ address.zip_code }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="total-cost">
+            <p>Total Cost: Rs. {{ total_cost }}</p>
+        </div>
+        <button type="submit" class="pay-btn">Pay</button>
+    </form>
+</div>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f4f4f4;
+    }
+
+    .payment-container {
+        width: 80%;
+        max-width: 600px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    .total-cost {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .pay-btn {
+        display: inline-block;
+        background-color: #6c63ff;
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 16px;
+        text-decoration: none;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .pay-btn:hover {
+        background-color: #5a52d5;
+    }
+
+    .messages {
+        width: 80%;
+        max-width: 600px;
+        margin: 20px auto;
+    }
+
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+
+    .alert-error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,53 @@
+<div class="content-wrapper">
+    <!-- Your registration page content goes here -->
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p class="copyright">&copy; 2024 E-DUKAAN</p>
+    </div>
+</footer>
+
+<style>
+    /* Ensure the HTML and Body elements stretch to the full viewport height */
+    html, body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Ensure content-wrapper takes up all available vertical space */
+    .content-wrapper {
+        flex: 1;
+        padding-bottom: 20px; /* Add some padding if needed */
+    }
+
+    /* Footer should always be at the bottom of the page */
+    .footer {
+        background-color: #f8f8f8;
+        border-top: 1px solid #e7e7e7;
+        padding: 20px 0;
+        text-align: center;
+        width: 100%;
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .copyright {
+        color: #666;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .footer {
+            position: relative;
+            margin-top: 20px;
+        }
+    }
+</style>

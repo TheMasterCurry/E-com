@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="products-container">
+    <h2 class="title">Products</h2>
+
+    <!-- Search Box and Category Filter -->
+    <div class="filter-container">
+        <form method="POST" action="{% url 'searched_items' %}" class="search-form">
+            {% csrf_token %}
+            <input type="text" name="search" placeholder="Search for products..."class="search-box">
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+        <form method="POST" action="{% url 'filter_items' %}" class="category-form">
+            {% csrf_token %}
+            <select name="category" class="category-dropdown">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if request.POST.category == category %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="category-btn">Filter</button>
+        </form>      
+    </div>
+    
+    <div class="product-list">
+        {% if products %}
+            {% for product in products %}
+                <div class="product-card">
+                    <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">
+                            <a href="{% url 'product_detail' product.id %}">{{ product.name }}</a>
+                        </h3>
+                        <div class="price-container">
+                            <p class="product-price">Rs {{ product.cost }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No products found.</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .products-container {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .title {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 30px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .filter-container {
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .search-form, .category-form {
+        display: flex;
+        align-items: center;
+        background-color: #f9f9f9;
+        border-radius: 25px;
+        padding: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-box {
+        padding: 10px 15px;
+        font-size: 16px;
+        border: none;
+        background: transparent;
+        width: 250px;
+        outline: none;
+    }
+
+    .search-btn, .category-btn {
+        background-color: #6c63ff;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search-btn:hover, .category-btn:hover {
+        background-color: #5a52d5;
+    }
+
+    .category-dropdown {
+        padding: 10px 15px;
+        font-size: 16px;
+        border: none;
+        background: transparent;
+        outline: none;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        cursor: pointer;
+    }
+
+    .category-btn {
+        border-radius: 20px;
+        padding: 0 15px;
+        width: auto;
+    }
+
+    .product-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .product-card {
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .product-image {
+        align-self: center;
+        width: 70%;
+        height: 200px;
+        object-fit: cover;
+        margin-top: 20px;
+    }
+
+    .product-info {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .product-name {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .product-name a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .product-name a:hover {
+        color: #6c63ff;
+    }
+
+    .price-container {
+        margin-top: auto;
+    }
+
+    .product-price {
+        font-size: 18px;
+        color: #6c63ff;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    @media (max-width: 1000px) {
+        .product-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .product-list {
+            grid-template-columns: 1fr;
+        }
+        .filter-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .search-form, .category-form {
+            width: 100%;
+        }
+    }
+</style>
+
+{% endblock %}

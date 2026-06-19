@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load auth_app_filters %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<div class="orders-container">
+    <h2>My Orders</h2>
+    {% if orders %}
+        {% for order_group in orders %}
+            {% if order_group %}
+                <div class="order-box">
+                    <div class="order-header">
+                        <h3>Order #{{ order_group.0.order_no }}</h3>
+                    </div>
+                    <table class="order-items">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order_item in order_group %}
+                                {% for product in products %}
+                                    {% if order_item.product_id == product.id %}
+                                        <tr>
+                                            <td>{{ product.name }}</td>
+                                            <td>{{ order_item.quantity }}</td>
+                                            <td>₹{{ product.cost }}</td>
+                                            <td>₹{{ product.cost|multiply:order_item.quantity }}</td>
+                                        </tr>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="order-total">
+                        <p>Total: ₹{{ order_group|calculate_total:products }}</p>
+                    </div>
+                </div>
+            {% else %}
+            <p class="no-orders">You haven't placed any orders yet.</p>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</div>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+    }
+
+    .orders-container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        font-size: 28px;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .order-box {
+        background: rgba(108, 99, 255, 0.05);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(108, 99, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .order-box:hover {
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+    }
+
+    .order-header {
+        margin-bottom: 20px;
+    }
+
+    .order-header h3 {
+        font-size: 20px;
+        color: #6c63ff;
+        margin-bottom: 10px;
+    }
+
+    .order-items {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .order-items th, .order-items td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+    }
+
+    .order-items th {
+        background-color: rgba(108, 99, 255, 0.1);
+        color: #6c63ff;
+        font-weight: 600;
+    }
+
+    .order-items tr:last-child td {
+        border-bottom: none;
+    }
+
+    .order-total {
+        text-align: right;
+        font-weight: 600;
+        font-size: 18px;
+        color: #6c63ff;
+    }
+
+    .no-orders {
+        text-align: center;
+        color: #666;
+        font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+        .orders-container {
+            width: 95%;
+            padding: 20px;
+        }
+
+        .order-items {
+            font-size: 14px;
+        }
+
+        .order-items th, .order-items td {
+            padding: 8px 5px;
+        }
+    }
+</style>
+{% endblock %}

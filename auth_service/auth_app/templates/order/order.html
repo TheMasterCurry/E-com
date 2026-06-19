@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Review{% endblock %}
+
+{% block content %}
+    <h2>Order Review</h2>
+    <ul>
+        {% for item in cart_items %}
+        <li>
+            {{ item.product.name }} - {{ item.quantity }} x {{ item.product.cost }}
+        </li>
+        {% endfor %}
+    </ul>
+    <p>Total: {{ total_cost }}</p>
+    <a href="{% url 'payment' %}">Proceed to Payment</a>
+{% endblock %}

@@ -1,0 +1,5 @@
+Flask==2.3.2
+Flask-SQLAlchemy==3.0.5
+SQLAlchemy==2.0.34
+requests==2.32.3
+flask_cors==5.0.0
